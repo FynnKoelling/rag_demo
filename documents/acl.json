@@ -1,0 +1,27 @@
+{
+  "content_handbook_company_operating-principles.pdf": {
+    "doc_id": "doc_operating_principles",
+    "title": "Operating Principles",
+    "allowed_roles": ["employee", "manager", "hr", "admin"]
+  },
+  "content_handbook_people-policies.pdf": {
+    "doc_id": "doc_people_policies",
+    "title": "People Policies",
+    "allowed_roles": ["employee", "manager", "hr", "admin"]
+  },
+  "content_handbook_finance_accounts-payable.pdf": {
+    "doc_id": "doc_accounts_payable",
+    "title": "Accounts Payable",
+    "allowed_roles": ["manager", "hr"]
+  },
+  "content_handbook_board-meetings.pdf": {
+    "doc_id": "doc_board_meetings",
+    "title": "Board of Directors and Corporate Governance",
+    "allowed_roles": ["manager"]
+  },
+  "content_handbook_engineering_gitlab-com_policies_disaster-recovery.pdf": {
+    "doc_id": "doc_disaster_recovery",
+    "title": "Disaster Recovery of GitLab.com",
+    "allowed_roles": ["admin"]
+  }
+}
