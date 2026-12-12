@@ -59,19 +59,46 @@ st.info(
     "PDF to searchable numbers, before Step 4 lets you run live searches across the index."
 )
 
+docs_overview = [
+    {
+        "Document File": "`content_handbook_company_operating-principles.pdf`",
+        "Topic / Title": "Operating Principles",
+        "Allowed Roles": ":green-badge[employee] :blue-badge[manager] :violet-badge[hr] :red-badge[admin]",
+        "Notes": "Open to all roles",
+    },
+    {
+        "Document File": "`content_handbook_people-policies.pdf`",
+        "Topic / Title": "People Policies",
+        "Allowed Roles": ":green-badge[employee] :blue-badge[manager] :violet-badge[hr] :red-badge[admin]",
+        "Notes": "Open to all roles",
+    },
+    {
+        "Document File": "`content_handbook_finance_accounts-payable.pdf`",
+        "Topic / Title": "Accounts Payable",
+        "Allowed Roles": ":blue-badge[manager] :violet-badge[hr]",
+        "Notes": "Restricted to :blue-badge[manager] & :violet-badge[hr]",
+    },
+    {
+        "Document File": "`content_handbook_board-meetings.pdf`",
+        "Topic / Title": "Board of Directors and Corporate Governance",
+        "Allowed Roles": ":blue-badge[manager]",
+        "Notes": "Restricted to :blue-badge[manager] *(walkthrough example)*",
+    },
+    {
+        "Document File": "`content_handbook_engineering_gitlab-com_policies_disaster-recovery.pdf`",
+        "Topic / Title": "Disaster Recovery of GitLab.com",
+        "Allowed Roles": ":red-badge[admin]",
+        "Notes": "Restricted to :red-badge[admin]",
+    },
+]
+
 with st.expander("Overview of All 5 Indexed Documents & Role Permissions"):
-    st.markdown(
+    st.write(
         "Every document in the system is assigned one or more user roles (`employee`, `manager`, "
         "`hr`, `admin`). When a user searches, the system automatically hides documents their role "
-        "is not permitted to view:\n\n"
-        "| Document File | Topic / Title | Allowed Roles | Notes |\n"
-        "| :--- | :--- | :--- | :--- |\n"
-        "| `content_handbook_company_operating-principles.pdf` | Operating Principles | `employee`, `manager`, `hr`, `admin` | Open to all roles |\n"
-        "| `content_handbook_people-policies.pdf` | People Policies | `employee`, `manager`, `hr`, `admin` | Open to all roles |\n"
-        "| `content_handbook_finance_accounts-payable.pdf` | Accounts Payable | `manager`, `hr` | Restricted to finance/HR & management |\n"
-        "| `content_handbook_board-meetings.pdf` | Board of Directors and Corporate Governance | `manager` | Restricted to `manager` *(walkthrough example)* |\n"
-        "| `content_handbook_engineering_gitlab-com_policies_disaster-recovery.pdf` | Disaster Recovery of GitLab.com | `admin` | Restricted to `admin` |"
+        "is not permitted to view."
     )
+    st.table(docs_overview, border="horizontal", hide_index=True)
 
 st.divider()
 
@@ -273,7 +300,7 @@ with embed_col:
 
 with vdb_col:
     with st.container(border=True):
-        st.subheader("3b. Load into Vector DB (`ChromaDB`)")
+        st.subheader("3b. Load into Vector DB")
         if st.button("Run Simulated Load into Vector DB", key="btn_vdb"):
             with st.spinner("Simulating upsert/load into persisted ChromaDB..."):
                 time.sleep(2)
