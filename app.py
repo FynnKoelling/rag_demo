@@ -147,10 +147,10 @@ st.write(
 )
 st.markdown(
     "**How the two files below work:**\n"
-    "1. **Parsing (`01_parse_pdf.json`):** Extracts the plain text from the PDF and attaches "
+    "1. **Parsing:** Extracts the plain text from the PDF and attaches "
     "document-level details (title, page count, character count) plus boolean role flags "
     "(`employee: false`, `manager: true`, etc.) so permissions travel with the data.\n"
-    "2. **Chunking (`02_chunk_pdf.json`):** Splits that text into smaller passages (~700–800 "
+    "2. **Chunking:** Splits that text into smaller passages (~700–800 "
     "characters each) and records `chunk_id`, `chunk_index`, and `pages_in_chunk`. Keeping page "
     "numbers on every chunk ensures that search results can point back to the exact PDF page."
 )
@@ -171,7 +171,7 @@ parse_col, chunk_col = st.columns(2, gap="medium")
 
 with parse_col:
     with st.container(border=True):
-        st.subheader("2a. Extracted Full Text (`01_parse_pdf.json`)")
+        st.subheader("2a. Extracted Full Text")
         if st.button("Run Simulated Parse", key="btn_parse"):
             with st.spinner("Simulating PDF text extraction and metadata enrichment..."):
                 time.sleep(2)
@@ -198,7 +198,7 @@ with parse_col:
 
 with chunk_col:
     with st.container(border=True):
-        st.subheader("2b. Split Passages (`02_chunk_pdf.json`)")
+        st.subheader("2b. Split Passages")
         if st.button("Run Simulated Chunking", key="btn_chunk"):
             with st.spinner("Simulating page-aware text chunking..."):
                 time.sleep(2)
@@ -231,7 +231,7 @@ st.write(
     "and semantic meaning. Passages with similar meanings produce similar number patterns."
 )
 st.write(
-    "**What gets stored (`03_vector_db.json`):** Each record in **ChromaDB** (our vector database) "
+    "**What gets stored:** Each record in **ChromaDB** (our vector database) "
     "combines three pieces: the **384-number embedding**, the **original chunk text**, and the "
     "**metadata** (document title, page number, and role permissions). Below is one complete "
     "database entry for `doc_board_meetings_c0000`."
@@ -240,8 +240,8 @@ st.write(
 st.space()
 
 st.caption(
-    "Note: Embedding generation and vector DB loading are simulated in this interactive guide "
-    "using precomputed artifact data (`03_vector_db.json`) after a simulated delay."
+    "Note: Step execution here is simulated for interactive walkthrough purposes by loading "
+    "precomputed JSON artifacts after a short processing delay."
 )
 
 if "embedded_done" not in st.session_state:
@@ -263,7 +263,7 @@ with embed_col:
             if vector_sample:
                 vec_values = vector_sample.get("embeddings", [])
                 st.metric("Numbers per Vector", len(vec_values) if vec_values else "-")
-                with st.expander("Inspect Embedding Vector Sample (`03_vector_db.json`)"):
+                with st.expander("Inspect Embedding Vector Sample"):
                     st.write("**Original Chunk Text:**", vector_sample.get("documents", ""))
                     st.write("**First 12 of 384 Embedding Numbers:**", vec_values[:12])
             else:
@@ -282,7 +282,7 @@ with vdb_col:
         if st.session_state.loaded_vdb_done:
             if vector_sample:
                 st.metric("Stored Record ID", vector_sample.get("id", "-"))
-                with st.expander("Inspect Stored Vector Record (`03_vector_db.json`)"):
+                with st.expander("Inspect Stored Vector Record"):
                     with st.container(height=260):
                         st.json(vector_sample)
             else:
