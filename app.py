@@ -110,7 +110,7 @@ with doc_col:
                 mime="application/pdf",
             )
             if hasattr(st, "pdf"):
-                st.pdf(pdf_bytes, height=320)
+                st.pdf(pdf_bytes, height=453)
             else:
                 st.info(
                     "Source PDF is stored in documents/. Use the download button above to "
@@ -184,13 +184,11 @@ with parse_col:
                 m2.metric("Characters", parse_data.get("doc_char_count", "-"))
                 m3.metric("Allowed Roles", ", ".join(parse_data.get("allowed_roles", [])))
                 with st.expander("Inspect Document Metadata & Raw Extracted Text"):
-                    meta_only = {k: v for k, v in parse_data.items() if k != "text"}
-                    st.json(meta_only)
-                    st.text_area(
-                        "Extracted Text Preview (first 1,200 characters)",
-                        parse_data.get("text", "")[:1200],
-                        height=180,
-                    )
+                    with st.container(height=260, border=False):
+                        meta_only = {k: v for k, v in parse_data.items() if k != "text"}
+                        st.json(meta_only)
+                        st.write("Extracted Text Preview (first 1,200 characters)")
+                        st.write(parse_data.get("text", "")[:1200])
             else:
                 st.warning("`01_parse_pdf.json` was not found.")
         else:
@@ -212,7 +210,8 @@ with chunk_col:
                         f"{chunk_key}: `{item.get('chunk_id')}` | Pages: `{item.get('pages_in_chunk')}` | "
                         f"{item.get('chunk_char_count')} characters"
                     ):
-                        st.write(item.get("text", ""))
+                        with st.container(height=260, border=False):
+                            st.write(item.get("text", ""))
             else:
                 st.warning("`02_chunk_pdf.json` was not found.")
         else:
@@ -264,8 +263,9 @@ with embed_col:
                 vec_values = vector_sample.get("embeddings", [])
                 st.metric("Numbers per Vector", len(vec_values) if vec_values else "-")
                 with st.expander("Inspect Embedding Vector Sample"):
-                    st.write("**Original Chunk Text:**", vector_sample.get("documents", ""))
-                    st.write("**First 12 of 384 Embedding Numbers:**", vec_values[:12])
+                    with st.container(height=260, border=False):
+                        st.write("**Original Chunk Text:**", vector_sample.get("documents", ""))
+                        st.write("**First 12 of 384 Embedding Numbers:**", vec_values[:12])
             else:
                 st.warning("`03_vector_db.json` was not found.")
         else:
@@ -283,7 +283,7 @@ with vdb_col:
             if vector_sample:
                 st.metric("Stored Record ID", vector_sample.get("id", "-"))
                 with st.expander("Inspect Stored Vector Record"):
-                    with st.container(height=260):
+                    with st.container(height=260, border=False):
                         st.json(vector_sample)
             else:
                 st.warning("`03_vector_db.json` was not found.")
