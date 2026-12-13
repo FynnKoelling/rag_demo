@@ -1,5 +1,7 @@
 # Enterprise RAG Demo
 
+**Live App:** [https://ragdemo-fynnkoelling.streamlit.app/](https://ragdemo-fynnkoelling.streamlit.app/)
+
 An interactive Streamlit walkthrough showing how internal PDF documents are prepared, protected with role-based access control (RBAC), and searched by semantic similarity without requiring an LLM API key or paid LLM calls.
 
 ## Overview
